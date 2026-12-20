@@ -1907,7 +1907,7 @@ class SortedKeyList(SortedList):
                 len_sublist = len(_keys[pos])
                 idx = 0
 
-    def remove(self, value):
+    def remove(self, value: _T) -> None:
         """Remove `value` from sorted-key list; `value` must be a member.
 
         If `value` is not a member, raise ValueError.
@@ -1959,7 +1959,7 @@ class SortedKeyList(SortedList):
                 len_sublist = len(_keys[pos])
                 idx = 0
 
-    def _delete(self, pos, idx):
+    def _delete(self, pos: int, idx: int) -> None:
         """Delete value at the given `(pos, idx)`.
 
         Combines lists that are less than half the load level.
@@ -2018,7 +2018,13 @@ class SortedKeyList(SortedList):
             del _maxes[pos]
             del _index[:]
 
-    def irange(self, minimum=None, maximum=None, inclusive=(True, True), reverse=False):
+    def irange(
+        self,
+        minimum: Optional[_T] = None,
+        maximum: Optional[_T] = None,
+        inclusive: tuple[bool, bool] = (True, True),
+        reverse: bool = False,
+    ) -> Iterator[_T]:
         """Create an iterator of values between `minimum` and `maximum`.
 
         Both `minimum` and `maximum` default to `None` which is automatically
