@@ -1510,12 +1510,12 @@ class SortedList(MutableSequence):
     __ge__ = __make_cmp(ge, '>=', 'greater than or equal to')
     __make_cmp = staticmethod(__make_cmp)
 
-    def __reduce__(self):
+    def __reduce__(self) -> tuple[type[SortedList], tuple[list[_T]]]:
         values = reduce(iadd, self._lists, [])
         return (type(self), (values,))
 
     @recursive_repr()
-    def __repr__(self):
+    def __repr__(self) -> str:
         """Return string representation of sorted list.
 
         ``sl.__repr__()`` <==> ``repr(sl)``
@@ -1525,7 +1525,7 @@ class SortedList(MutableSequence):
         """
         return f'{type(self).__name__}({list(self)!r})'
 
-    def _check(self):
+    def _check(self) -> None:
         """Check invariants of sorted list.
 
         Runtime complexity: `O(n)`
