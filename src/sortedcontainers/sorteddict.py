@@ -615,10 +615,10 @@ class SortedKeysView(KeysView, Sequence):
     __slots__ = ()
 
     @classmethod
-    def _from_iterable(cls, it):
+    def _from_iterable(cls, it: Iterable[_K]):
         return SortedSet(it)
 
-    def __getitem__(self, index):
+    def __getitem__(self, index: int | slice) -> _K | list[_K]:
         """Lookup key at `index` in sorted keys views.
 
         ``skv.__getitem__(index)`` <==> ``skv[index]``
