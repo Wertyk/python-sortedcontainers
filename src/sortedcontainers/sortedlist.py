@@ -2319,7 +2319,7 @@ class SortedKeyList(SortedList):
                 len_sublist = len(_keys[pos])
                 idx = 0
 
-    def copy(self):
+    def copy(self) -> SortedKeyList:
         """Return a shallow copy of the sorted-key list.
 
         Runtime complexity: `O(n)`
@@ -2331,7 +2331,7 @@ class SortedKeyList(SortedList):
 
     __copy__ = copy
 
-    def index(self, value, start=None, stop=None):
+    def index(self, value: _T, start: Optional[int] = None, stop: Optional[int] = None) -> int:
         """Return first index of value in sorted-key list.
 
         Raise ValueError if `value` is not present.
@@ -2415,7 +2415,7 @@ class SortedKeyList(SortedList):
 
         raise ValueError(f'{value!r} is not in list')
 
-    def __add__(self, other):
+    def __add__(self, other: Iterable[_T]) -> SortedKeyList:
         """Return new sorted-key list containing all values in both sequences.
 
         ``skl.__add__(other)`` <==> ``skl + other``
