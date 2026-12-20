@@ -457,7 +457,7 @@ class SortedList(MutableSequence):
             del _maxes[pos]
             del _index[:]
 
-    def _loc(self, pos, idx):
+    def _loc(self, pos: int, idx: int) -> int:
         """Convert an index pair (lists index, sublist index) into a single
         index number that corresponds to the position of the value in the
         sorted list.
@@ -536,7 +536,7 @@ class SortedList(MutableSequence):
 
         return total + idx
 
-    def _pos(self, idx):
+    def _pos(self, idx: int) -> tuple[int, int]:
         """Convert an index into an index pair (lists index, sublist index)
         that can be used to access the corresponding lists position.
 
@@ -629,7 +629,7 @@ class SortedList(MutableSequence):
 
         return (pos - self._offset, idx)
 
-    def _build_index(self):
+    def _build_index(self) -> None:
         """Build a positional index for indexing the sorted list.
 
         Indexes are represented as binary trees in a dense array notation
