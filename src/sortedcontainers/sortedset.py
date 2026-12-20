@@ -692,7 +692,7 @@ class SortedSet(MutableSet, Sequence):
         type_name = type(self).__name__
         return f'{type_name}({list(self)!r}{key})'
 
-    def _check(self):
+    def _check(self) -> None:
         """Check invariants of sorted set.
 
         Runtime complexity: `O(n)`
