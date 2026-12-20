@@ -662,10 +662,10 @@ class SortedItemsView(ItemsView, Sequence):
     __slots__ = ()
 
     @classmethod
-    def _from_iterable(cls, it):
+    def _from_iterable(cls, it: Iterable[Any]):
         return SortedSet(it)
 
-    def __getitem__(self, index):
+    def __getitem__(self, index: int | slice) -> tuple[_K, _V] | list[tuple[_K, _V]]:
         """Lookup item at `index` in sorted items view.
 
         ``siv.__getitem__(index)`` <==> ``siv[index]``
@@ -716,7 +716,7 @@ class SortedValuesView(ValuesView, Sequence):
 
     __slots__ = ()
 
-    def __getitem__(self, index):
+    def __getitem__(self, index: int | slice) -> _V | list[_V]:
         """Lookup value at `index` in sorted values view.
 
         ``siv.__getitem__(index)`` <==> ``siv[index]``
