@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import warnings
 from collections.abc import ItemsView, KeysView, Mapping, Sequence, ValuesView
+from collections.abc import Iterable
 from itertools import chain
 from typing import Any, Callable, Optional
 from typing import Iterator
@@ -29,6 +30,8 @@ from .sortedlist import SortedList, recursive_repr
 from .sortedset import SortedSet
 
 _SortedDictT = TypeVar('_SortedDictT', bound='SortedDict')
+_K = TypeVar('_K')
+_V = TypeVar('_V')
 
 
 class SortedDict(dict):
@@ -312,7 +315,7 @@ class SortedDict(dict):
     __copy__ = copy
 
     @classmethod
-    def fromkeys(cls, iterable, value=None):
+    def fromkeys(cls: type[_SortedDictT], iterable: Iterable[_K], value: Optional[_V] = None) -> _SortedDictT:
         """Return a new sorted dict initailized from `iterable` and `value`.
 
         Items in the sorted dict have keys from `iterable` and values equal to
