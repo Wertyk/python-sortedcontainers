@@ -358,7 +358,7 @@ class SortedSet(MutableSet, Sequence):
         self._set.clear()
         self._list.clear()
 
-    def copy(self):
+    def copy(self) -> SortedSet:
         """Return a shallow copy of the sorted set.
 
         Runtime complexity: `O(n)`
@@ -370,7 +370,7 @@ class SortedSet(MutableSet, Sequence):
 
     __copy__ = copy
 
-    def count(self, value):
+    def count(self, value: Any) -> int:
         """Return number of occurrences of `value` in the sorted set.
 
         Runtime complexity: `O(1)`
@@ -385,7 +385,7 @@ class SortedSet(MutableSet, Sequence):
         """
         return 1 if value in self._set else 0
 
-    def discard(self, value):
+    def discard(self, value: Any) -> None:
         """Remove `value` from sorted set if it is a member.
 
         If `value` is not a member, do nothing.
