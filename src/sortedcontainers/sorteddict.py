@@ -362,7 +362,7 @@ class SortedDict(dict):
 
     class _NotGiven:
         # pylint: disable=too-few-public-methods
-        def __repr__(self):
+        def __repr__(self) -> str:
             return '<not-given>'
 
     __not_given = _NotGiven()
