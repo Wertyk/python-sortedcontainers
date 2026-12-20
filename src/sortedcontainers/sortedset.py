@@ -185,7 +185,7 @@ class SortedSet(MutableSet, Sequence):
         """
         return self._key
 
-    def __contains__(self, value):
+    def __contains__(self, value: object) -> bool:
         """Return true if `value` is an element of the sorted set.
 
         ``ss.__contains__(value)`` <==> ``value in ss``
@@ -202,7 +202,7 @@ class SortedSet(MutableSet, Sequence):
         """
         return value in self._set
 
-    def __getitem__(self, index):
+    def __getitem__(self, index: int | slice) -> Any:
         """Lookup value at `index` in sorted set.
 
         ``ss.__getitem__(index)`` <==> ``ss[index]``
@@ -226,7 +226,7 @@ class SortedSet(MutableSet, Sequence):
         """
         return self._list[index]
 
-    def __delitem__(self, index):
+    def __delitem__(self, index: int | slice) -> None:
         """Remove value at `index` from sorted set.
 
         ``ss.__delitem__(index)`` <==> ``del ss[index]``
