@@ -1769,7 +1769,7 @@ class SortedKeyList(SortedList):
                     child = (child - 1) >> 1
                 _index[0] += 1
 
-    def update(self, iterable):
+    def update(self, iterable: Iterable[_T]) -> None:
         """Update sorted-key list by adding all values from `iterable`.
 
         Runtime complexity: `O(k*log(n))` -- approximate.
@@ -1811,7 +1811,7 @@ class SortedKeyList(SortedList):
 
     _update = update
 
-    def __contains__(self, value):
+    def __contains__(self, value: object) -> bool:
         """Return true if `value` is an element of the sorted-key list.
 
         ``skl.__contains__(value)`` <==> ``value in skl``
@@ -1859,7 +1859,7 @@ class SortedKeyList(SortedList):
                 len_sublist = len(_keys[pos])
                 idx = 0
 
-    def discard(self, value):
+    def discard(self, value: object) -> None:
         """Remove `value` from sorted-key list if it is a member.
 
         If `value` is not a member, do nothing.
