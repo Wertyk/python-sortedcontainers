@@ -22,6 +22,7 @@ import warnings
 from collections.abc import ItemsView, KeysView, Mapping, Sequence, ValuesView
 from itertools import chain
 from typing import Any, Callable, Optional
+from typing import Iterator
 
 from .sortedlist import SortedList, recursive_repr
 from .sortedset import SortedSet
@@ -244,7 +245,7 @@ class SortedDict(dict):
         """
         return self._list_iter()
 
-    def __reversed__(self):
+    def __reversed__(self) -> Iterator[Any]:
         """Return a reverse iterator over the keys of the sorted dict.
 
         ``sd.__reversed__()`` <==> ``reversed(sd)``
@@ -255,7 +256,7 @@ class SortedDict(dict):
         """
         return self._list_reversed()
 
-    def __setitem__(self, key, value):
+    def __setitem__(self, key: Any, value: Any) -> None:
         """Store item in sorted dict with `key` and corresponding `value`.
 
         ``sd.__setitem__(key, value)`` <==> ``sd[key] = value``
@@ -279,7 +280,7 @@ class SortedDict(dict):
 
     _setitem = __setitem__
 
-    def __or__(self, other):
+    def __or__(self, other: Any):
         if not isinstance(other, Mapping):
             return NotImplemented
         items = chain(self.items(), other.items())
