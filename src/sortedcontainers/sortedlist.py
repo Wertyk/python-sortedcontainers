@@ -159,7 +159,7 @@ class SortedList(MutableSequence):
         """
         return None
 
-    def _reset(self, load):
+    def _reset(self, load: int) -> None:
         """Reset sorted list load factor.
 
         The `load` specifies the load-factor of the list. The default load
@@ -182,7 +182,7 @@ class SortedList(MutableSequence):
         self._load = load
         self._update(values)
 
-    def clear(self):
+    def clear(self) -> None:
         """Remove all values from sorted list.
 
         Runtime complexity: `O(n)`
@@ -196,7 +196,7 @@ class SortedList(MutableSequence):
 
     _clear = clear
 
-    def add(self, value):
+    def add(self, value: Any) -> None:
         """Add `value` to sorted list.
 
         Runtime complexity: `O(log(n))` -- approximate.
