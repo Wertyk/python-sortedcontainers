@@ -316,7 +316,7 @@ class SortedSet(MutableSet, Sequence):
         """
         return iter(self._list)
 
-    def __reversed__(self):
+    def __reversed__(self) -> Iterator[_T]:
         """Return a reverse iterator over the sorted set.
 
         ``ss.__reversed__()`` <==> ``reversed(ss)``
@@ -327,7 +327,7 @@ class SortedSet(MutableSet, Sequence):
         """
         return reversed(self._list)
 
-    def add(self, value):
+    def add(self, value: _T) -> None:
         """Add `value` to sorted set.
 
         Runtime complexity: `O(log(n))` -- approximate.
@@ -349,7 +349,7 @@ class SortedSet(MutableSet, Sequence):
 
     _add = add
 
-    def clear(self):
+    def clear(self) -> None:
         """Remove all values from sorted set.
 
         Runtime complexity: `O(n)`
