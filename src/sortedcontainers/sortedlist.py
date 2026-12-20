@@ -697,7 +697,7 @@ class SortedList(MutableSequence):
         reduce(iadd, reversed(tree), self._index)
         self._offset = size * 2 - 1
 
-    def __delitem__(self, index):
+    def __delitem__(self, index: int | slice) -> None:
         """Remove value at `index` from sorted list.
 
         ``sl.__delitem__(index)`` <==> ``del sl[index]``
@@ -838,7 +838,7 @@ class SortedList(MutableSequence):
 
     _getitem = __getitem__
 
-    def __setitem__(self, index, value):
+    def __setitem__(self, index: int | slice, value: _T) -> None:
         """Raise not-implemented error.
 
         ``sl.__setitem__(index, value)`` <==> ``sl[index] = value``
