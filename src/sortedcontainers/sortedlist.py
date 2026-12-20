@@ -1160,7 +1160,7 @@ class SortedList(MutableSequence):
     bisect = bisect_right
     _bisect_right = bisect_right
 
-    def count(self, value):
+    def count(self, value: Any) -> int:
         """Return number of occurrences of `value` in the sorted list.
 
         Runtime complexity: `O(log(n))` -- approximate.
@@ -1199,7 +1199,7 @@ class SortedList(MutableSequence):
         left = self._loc(pos_left, idx_left)
         return right - left
 
-    def copy(self):
+    def copy(self) -> SortedList:
         """Return a shallow copy of the sorted list.
 
         Runtime complexity: `O(n)`
@@ -1211,7 +1211,7 @@ class SortedList(MutableSequence):
 
     __copy__ = copy
 
-    def append(self, value):
+    def append(self, value: Any) -> None:
         """Raise not-implemented error.
 
         Implemented to override `MutableSequence.append` which provides an
