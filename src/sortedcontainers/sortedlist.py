@@ -1300,7 +1300,7 @@ class SortedList(MutableSequence):
         self._delete(pos, idx)
         return val
 
-    def index(self, value, start=None, stop=None):
+    def index(self, value: Any, start: Optional[int] = None, stop: Optional[int] = None) -> int:
         """Return first index of value in sorted list.
 
         Raise ValueError if `value` is not present.
@@ -1376,7 +1376,7 @@ class SortedList(MutableSequence):
 
         raise ValueError(f'{value!r} is not in list')
 
-    def __add__(self, other):
+    def __add__(self, other: Iterable[_T]) -> SortedList:
         """Return new sorted list containing all values in both sequences.
 
         ``sl.__add__(other)`` <==> ``sl + other``
@@ -1400,7 +1400,7 @@ class SortedList(MutableSequence):
 
     __radd__ = __add__
 
-    def __iadd__(self, other):
+    def __iadd__(self, other: Iterable[_T]) -> SortedList:
         """Update sorted list with values from `other`.
 
         ``sl.__iadd__(other)`` <==> ``sl += other``
