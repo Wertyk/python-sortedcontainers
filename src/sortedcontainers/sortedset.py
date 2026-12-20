@@ -564,7 +564,7 @@ class SortedSet(MutableSet, Sequence):
 
     __iand__ = intersection_update
 
-    def symmetric_difference(self, other):
+    def symmetric_difference(self, other: Iterable[Any]) -> SortedSet:
         """Return the symmetric difference with `other` as a new sorted set.
 
         The `symmetric_difference` method also corresponds to operator ``^``.
@@ -588,7 +588,7 @@ class SortedSet(MutableSet, Sequence):
     __xor__ = symmetric_difference
     __rxor__ = __xor__
 
-    def symmetric_difference_update(self, other):
+    def symmetric_difference_update(self, other: Iterable[_T]) -> SortedSet:
         """Update the sorted set with the symmetric difference with `other`.
 
         The `symmetric_difference_update` method also corresponds to operator
@@ -616,7 +616,7 @@ class SortedSet(MutableSet, Sequence):
 
     __ixor__ = symmetric_difference_update
 
-    def union(self, *iterables):
+    def union(self, *iterables: Iterable[Any]) -> SortedSet:
         """Return new sorted set with values from itself and all `iterables`.
 
         The `union` method also corresponds to operator ``|``.
