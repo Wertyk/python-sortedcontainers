@@ -361,7 +361,7 @@ class SortedDict(dict):
 
     __not_given = _NotGiven()
 
-    def pop(self, key, default=__not_given):
+    def pop(self, key: Any, default: Any = __not_given) -> Any:
         """Remove and return value for item identified by `key`.
 
         If the `key` is not found then return `default` if given. If `default`
@@ -393,7 +393,7 @@ class SortedDict(dict):
                 raise KeyError(key)
             return default
 
-    def popitem(self, index=-1):
+    def popitem(self, index: int = -1) -> tuple[Any, Any]:
         """Remove and return ``(key, value)`` pair at `index` from sorted dict.
 
         Optional argument `index` defaults to -1, the last item in the sorted
@@ -428,7 +428,7 @@ class SortedDict(dict):
         value = dict.pop(self, key)
         return (key, value)
 
-    def peekitem(self, index=-1):
+    def peekitem(self, index: int = -1) -> tuple[Any, Any]:
         """Return ``(key, value)`` pair at `index` in sorted dict.
 
         Optional argument `index` defaults to -1, the last item in the sorted
