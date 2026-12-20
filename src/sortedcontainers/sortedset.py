@@ -408,7 +408,7 @@ class SortedSet(MutableSet, Sequence):
 
     _discard = discard
 
-    def pop(self, index=-1):
+    def pop(self, index: int = -1) -> Any:
         """Remove and return value at `index` in sorted set.
 
         Raise :exc:`IndexError` if the sorted set is empty or index is out of
@@ -436,7 +436,7 @@ class SortedSet(MutableSet, Sequence):
         self._set.remove(value)
         return value
 
-    def remove(self, value):
+    def remove(self, value: Any) -> None:
         """Remove `value` from sorted set; `value` must be a member.
 
         If `value` is not a member, raise :exc:`KeyError`.
@@ -459,7 +459,7 @@ class SortedSet(MutableSet, Sequence):
         self._set.remove(value)
         self._list.remove(value)
 
-    def difference(self, *iterables):
+    def difference(self, *iterables: Iterable[_T]) -> SortedSet:
         """Return the difference of two or more sets as a new sorted set.
 
         The `difference` method also corresponds to operator ``-``.
