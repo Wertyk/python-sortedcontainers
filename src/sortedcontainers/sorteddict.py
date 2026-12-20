@@ -458,7 +458,7 @@ class SortedDict(dict):
         key = self._list[index]
         return key, self[key]
 
-    def setdefault(self, key, default=None):
+    def setdefault(self, key: Any, default: Any = None) -> Any:
         """Return value for item identified by `key` in sorted dict.
 
         If `key` is in the sorted dict then return its value. If `key` is not
@@ -488,7 +488,7 @@ class SortedDict(dict):
         self._list_add(key)
         return default
 
-    def update(self, *args, **kwargs):
+    def update(self, *args: Any, **kwargs: Any) -> None:
         """Update sorted dict with items from `args` and `kwargs`.
 
         Overwrites existing items.
@@ -521,7 +521,7 @@ class SortedDict(dict):
 
     _update = update
 
-    def __reduce__(self):
+    def __reduce__(self) -> tuple[type[SortedDict], tuple[Optional[Callable[[Any], Any]], dict[Any, Any]]]:
         """Support for pickle.
 
         The tricks played with caching references in
