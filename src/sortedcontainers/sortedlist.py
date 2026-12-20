@@ -851,7 +851,7 @@ class SortedList(MutableSequence):
         message = 'use ``del sl[index]`` and ``sl.add(value)`` instead'
         raise NotImplementedError(message)
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[_T]:
         """Return an iterator over the sorted list.
 
         ``sl.__iter__()`` <==> ``iter(sl)``
@@ -862,7 +862,7 @@ class SortedList(MutableSequence):
         """
         return chain.from_iterable(self._lists)
 
-    def __reversed__(self):
+    def __reversed__(self) -> Iterator[_T]:
         """Return a reverse iterator over the sorted list.
 
         ``sl.__reversed__()`` <==> ``reversed(sl)``
@@ -873,7 +873,7 @@ class SortedList(MutableSequence):
         """
         return chain.from_iterable(map(reversed, reversed(self._lists)))
 
-    def reverse(self):
+    def reverse(self) -> None:
         """Raise not-implemented error.
 
         Sorted list maintains values in ascending sort order. Values may not be
