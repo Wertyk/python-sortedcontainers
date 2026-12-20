@@ -32,6 +32,7 @@ from textwrap import dedent
 from typing import Any, List, Optional, TypeVar
 
 _T = TypeVar('_T', bound=Any)
+_SortedKeyListT = TypeVar('_SortedKeyListT', bound='SortedKeyList')
 
 
 class SortedList(MutableSequence):
@@ -1630,7 +1631,11 @@ class SortedKeyList(SortedList):
 
     """
 
-    def __init__(self, iterable=None, key=identity):
+    def __init__(
+        self,
+        iterable: Optional[Iterable[_T]] = None,
+        key: Callable[[Any], Any] = identity,
+    ) -> None:
         """Initialize sorted-key list instance.
 
         Optional `iterable` argument provides an initial iterable of values to
@@ -1658,7 +1663,7 @@ class SortedKeyList(SortedList):
         self._len = 0
         self._load = self.DEFAULT_LOAD_FACTOR
         self._lists = []
-        self._keys = []
+        self._keys: List[List[Any]] = []
         self._maxes = []
         self._index = []
         self._offset = 0
@@ -1666,7 +1671,11 @@ class SortedKeyList(SortedList):
         if iterable is not None:
             self._update(iterable)
 
-    def __new__(cls, iterable=None, key=identity):
+    def __new__(
+        cls: type[_SortedKeyListT],
+        iterable: Optional[Iterable[_T]] = None,
+        key: Callable[[Any], Any] = identity,
+    ) -> _SortedKeyListT:
         return object.__new__(cls)
 
     @property
