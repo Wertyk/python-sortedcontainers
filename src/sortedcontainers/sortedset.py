@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from collections.abc import MutableSet, Sequence, Set
 from collections.abc import Iterable
+from collections.abc import Iterator
 from itertools import chain
 from operator import eq, ge, gt, le, lt, ne
 from textwrap import dedent
@@ -256,7 +257,9 @@ class SortedSet(MutableSet, Sequence):
             _set.remove(value)
         del _list[index]
 
-    def __make_cmp(set_op, symbol, doc):
+    def __make_cmp(
+        set_op: Any, symbol: str, doc: str
+    ) -> Callable[[Any, Any], bool]:
         "Make comparator method."
 
         def comparer(self, other):
@@ -292,7 +295,7 @@ class SortedSet(MutableSet, Sequence):
     __ge__ = __make_cmp(ge, '>=', 'a superset of')
     __make_cmp = staticmethod(__make_cmp)
 
-    def __len__(self):
+    def __len__(self) -> int:
         """Return the size of the sorted set.
 
         ``ss.__len__()`` <==> ``len(ss)``
@@ -302,7 +305,7 @@ class SortedSet(MutableSet, Sequence):
         """
         return len(self._set)
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[_T]:
         """Return an iterator over the sorted set.
 
         ``ss.__iter__()`` <==> ``iter(ss)``
