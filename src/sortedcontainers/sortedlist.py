@@ -1422,7 +1422,7 @@ class SortedList(MutableSequence):
         self._update(other)
         return self
 
-    def __mul__(self, num):
+    def __mul__(self, num: int) -> 'SortedList':
         """Return new sorted list with `num` shallow copies of values.
 
         ``sl.__mul__(num)`` <==> ``sl * num``
@@ -1442,7 +1442,7 @@ class SortedList(MutableSequence):
 
     __rmul__ = __mul__
 
-    def __imul__(self, num):
+    def __imul__(self, num: int) -> 'SortedList':
         """Update the sorted list with `num` shallow copies of values.
 
         ``sl.__imul__(num)`` <==> ``sl *= num``
