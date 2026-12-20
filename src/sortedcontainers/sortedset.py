@@ -482,7 +482,7 @@ class SortedSet(MutableSet, Sequence):
 
     __sub__ = difference
 
-    def difference_update(self, *iterables):
+    def difference_update(self, *iterables: Iterable[_T]) -> SortedSet:
         """Remove all values of `iterables` from this sorted set.
 
         The `difference_update` method also corresponds to operator ``-=``.
@@ -513,7 +513,7 @@ class SortedSet(MutableSet, Sequence):
 
     __isub__ = difference_update
 
-    def intersection(self, *iterables):
+    def intersection(self, *iterables: Iterable[_T]) -> SortedSet:
         """Return the intersection of two or more sets as a new sorted set.
 
         The `intersection` method also corresponds to operator ``&``.
@@ -537,7 +537,7 @@ class SortedSet(MutableSet, Sequence):
     __and__ = intersection
     __rand__ = __and__
 
-    def intersection_update(self, *iterables):
+    def intersection_update(self, *iterables: Iterable[_T]) -> SortedSet:
         """Update the sorted set with the intersection of `iterables`.
 
         The `intersection_update` method also corresponds to operator ``&=``.
