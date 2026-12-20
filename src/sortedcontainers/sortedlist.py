@@ -333,7 +333,7 @@ class SortedList(MutableSequence):
 
         return _lists[pos][idx] == value
 
-    def discard(self, value):
+    def discard(self, value: Any) -> None:
         """Remove `value` from sorted list if it is a member.
 
         If `value` is not a member, do nothing.
@@ -365,7 +365,7 @@ class SortedList(MutableSequence):
         if _lists[pos][idx] == value:
             self._delete(pos, idx)
 
-    def remove(self, value):
+    def remove(self, value: Any) -> None:
         """Remove `value` from sorted list; `value` must be a member.
 
         If `value` is not a member, raise ValueError.
@@ -403,7 +403,7 @@ class SortedList(MutableSequence):
         else:
             raise ValueError(f'{value!r} not in list')
 
-    def _delete(self, pos, idx):
+    def _delete(self, pos: int, idx: int) -> None:
         """Delete value at the given `(pos, idx)`.
 
         Combines lists that are less than half the load level.
