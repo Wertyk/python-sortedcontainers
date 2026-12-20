@@ -2061,8 +2061,12 @@ class SortedKeyList(SortedList):
         )
 
     def irange_key(
-        self, min_key=None, max_key=None, inclusive=(True, True), reverse=False
-    ):
+        self,
+        min_key: Optional[Any] = None,
+        max_key: Optional[Any] = None,
+        inclusive: tuple[bool, bool] = (True, True),
+        reverse: bool = False,
+    ) -> Iterator[_T]:
         """Create an iterator of values between `min_key` and `max_key`.
 
         Both `min_key` and `max_key` default to `None` which is automatically
@@ -2146,7 +2150,7 @@ class SortedKeyList(SortedList):
 
     _irange_key = irange_key
 
-    def bisect_left(self, value):
+    def bisect_left(self, value: _T) -> int:
         """Return an index to insert `value` in the sorted-key list.
 
         If the `value` is already present, the insertion point will be before
@@ -2167,7 +2171,7 @@ class SortedKeyList(SortedList):
         """
         return self._bisect_key_left(self._key(value))
 
-    def bisect_right(self, value):
+    def bisect_right(self, value: _T) -> int:
         """Return an index to insert `value` in the sorted-key list.
 
         Similar to `bisect_left`, but if `value` is already present, the
