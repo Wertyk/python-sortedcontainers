@@ -636,7 +636,7 @@ class SortedSet(MutableSet, Sequence):
     __or__ = union
     __ror__ = __or__
 
-    def update(self, *iterables):
+    def update(self, *iterables: Iterable[_T]) -> SortedSet:
         """Update the sorted set adding values from all `iterables`.
 
         The `update` method also corresponds to operator ``|=``.
@@ -669,7 +669,7 @@ class SortedSet(MutableSet, Sequence):
     __ior__ = update
     _update = update
 
-    def __reduce__(self):
+    def __reduce__(self) -> tuple[type[SortedSet], tuple[set[Any], Optional[Callable[[Any], Any]]]]:
         """Support for pickle.
 
         The tricks played with exposing methods in :func:`SortedSet.__init__`
@@ -679,7 +679,7 @@ class SortedSet(MutableSet, Sequence):
         return (type(self), (self._set, self._key))
 
     @recursive_repr()
-    def __repr__(self):
+    def __repr__(self) -> str:
         """Return string representation of sorted set.
 
         ``ss.__repr__()`` <==> ``repr(ss)``
