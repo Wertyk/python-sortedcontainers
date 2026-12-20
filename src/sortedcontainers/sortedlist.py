@@ -2203,7 +2203,7 @@ class SortedKeyList(SortedList):
 
     bisect = bisect_right
 
-    def bisect_key_left(self, key):
+    def bisect_key_left(self, key: Any) -> int:
         """Return an index to insert `key` in the sorted-key list.
 
         If the `key` is already present, the insertion point will be before (to
@@ -2238,7 +2238,7 @@ class SortedKeyList(SortedList):
 
     _bisect_key_left = bisect_key_left
 
-    def bisect_key_right(self, key):
+    def bisect_key_right(self, key: Any) -> int:
         """Return an index to insert `key` in the sorted-key list.
 
         Similar to `bisect_key_left`, but if `key` is already present, the
@@ -2274,7 +2274,7 @@ class SortedKeyList(SortedList):
     bisect_key = bisect_key_right
     _bisect_key_right = bisect_key_right
 
-    def count(self, value):
+    def count(self, value: Any) -> int:
         """Return number of occurrences of `value` in the sorted-key list.
 
         Runtime complexity: `O(log(n))` -- approximate.
