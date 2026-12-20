@@ -538,7 +538,7 @@ class SortedDict(dict):
         return (type(self), (self._key, items))
 
     @recursive_repr()
-    def __repr__(self):
+    def __repr__(self) -> str:
         """Return string representation of sorted dict.
 
         ``sd.__repr__()`` <==> ``repr(sd)``
@@ -553,7 +553,7 @@ class SortedDict(dict):
         items = ', '.join(item_format(key, self[key]) for key in self._list)
         return f'{type_name}({key_arg}{{{items}}})'
 
-    def _check(self):
+    def _check(self) -> None:
         """Check invariants of sorted dict.
 
         Runtime complexity: `O(n)`
@@ -565,7 +565,7 @@ class SortedDict(dict):
         assert all(key in self for key in _list)
 
 
-def _view_delitem(self, index):
+def _view_delitem(self: Any, index: int | slice) -> None:
     """Remove item at `index` from sorted dict.
 
     ``view.__delitem__(index)`` <==> ``del view[index]``
