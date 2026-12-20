@@ -231,7 +231,7 @@ class SortedList(MutableSequence):
 
         self._len += 1
 
-    def _expand(self, pos):
+    def _expand(self, pos: int) -> None:
         """Split sublists with length greater than double the load-factor.
 
         Updates the index when the sublist length is less than double the load
@@ -264,7 +264,7 @@ class SortedList(MutableSequence):
                     child = (child - 1) >> 1
                 _index[0] += 1
 
-    def update(self, iterable):
+    def update(self, iterable: Iterable[_T]) -> None:
         """Update sorted list by adding all values from `iterable`.
 
         Runtime complexity: `O(k*log(n))` -- approximate.
@@ -303,7 +303,7 @@ class SortedList(MutableSequence):
 
     _update = update
 
-    def __contains__(self, value):
+    def __contains__(self, value: object) -> bool:
         """Return true if `value` is an element of the sorted list.
 
         ``sl.__contains__(value)`` <==> ``value in sl``
