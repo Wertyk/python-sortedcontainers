@@ -22,6 +22,7 @@ import traceback
 from bisect import bisect_left, bisect_right, insort
 from collections.abc import MutableSequence, Sequence
 from collections.abc import Callable, Iterable
+from collections.abc import Iterator
 from functools import reduce
 from itertools import chain, repeat, starmap
 from math import log
@@ -889,7 +890,7 @@ class SortedList(MutableSequence):
         """
         raise NotImplementedError('use ``reversed(sl)`` instead')
 
-    def islice(self, start=None, stop=None, reverse=False):
+    def islice(self, start: Optional[int] = None, stop: Optional[int] = None, reverse: bool = False) -> Iterator[_T]:
         """Return an iterator that slices sorted list from `start` to `stop`.
 
         The `start` and `stop` index are treated inclusive and exclusive,
@@ -934,7 +935,7 @@ class SortedList(MutableSequence):
 
         return self._islice(min_pos, min_idx, max_pos, max_idx, reverse)
 
-    def _islice(self, min_pos, min_idx, max_pos, max_idx, reverse):
+    def _islice(self, min_pos: int, min_idx: int, max_pos: int, max_idx: int, reverse: bool) -> Iterator[_T]:
         """Return an iterator that slices sorted list using two index pairs.
 
         The index pairs are (min_pos, min_idx) and (max_pos, max_idx), the
@@ -997,7 +998,13 @@ class SortedList(MutableSequence):
             map(_lists[max_pos].__getitem__, max_indices),
         )
 
-    def irange(self, minimum=None, maximum=None, inclusive=(True, True), reverse=False):
+    def irange(
+        self,
+        minimum: Optional[_T] = None,
+        maximum: Optional[_T] = None,
+        inclusive: tuple[bool, bool] = (True, True),
+        reverse: bool = False,
+    ) -> Iterator[_T]:
         """Create an iterator of values between `minimum` and `maximum`.
 
         Both `minimum` and `maximum` default to `None` which is automatically
