@@ -1600,7 +1600,7 @@ class SortedList(MutableSequence):
             raise
 
 
-def identity(value):
+def identity(value: _T) -> _T:
     "Identity function."
     return value
 
