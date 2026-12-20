@@ -13,18 +13,24 @@ Sorted list implementations:
 * :class:`SortedKeyList`
 
 """
+from __future__ import annotations
+
 # pylint: disable=too-many-lines
 
 import sys
 import traceback
 from bisect import bisect_left, bisect_right, insort
 from collections.abc import MutableSequence, Sequence
+from collections.abc import Callable, Iterable
 from functools import reduce
 from itertools import chain, repeat, starmap
 from math import log
 from operator import add, eq, ge, gt, iadd, le, lt, ne
 from reprlib import recursive_repr
 from textwrap import dedent
+from typing import Any, List, Optional, TypeVar
+
+_T = TypeVar('_T', bound=Any)
 
 
 class SortedList(MutableSequence):
@@ -86,7 +92,7 @@ class SortedList(MutableSequence):
 
     DEFAULT_LOAD_FACTOR = 1000
 
-    def __init__(self, iterable=None, key=None):
+    def __init__(self, iterable: Optional[Iterable[_T]] = None, key: Optional[Callable[[_T], Any]] = None) -> None:
         """Initialize sorted list instance.
 
         Optional `iterable` argument provides an initial iterable of values to
@@ -105,12 +111,12 @@ class SortedList(MutableSequence):
 
         """
         assert key is None
-        self._len = 0
-        self._load = self.DEFAULT_LOAD_FACTOR
-        self._lists = []
-        self._maxes = []
-        self._index = []
-        self._offset = 0
+        self._len: int = 0
+        self._load: int = self.DEFAULT_LOAD_FACTOR
+        self._lists: List[List[_T]] = []
+        self._maxes: List[_T] = []
+        self._index: List[int] = []
+        self._offset: int = 0
 
         if iterable is not None:
             self._update(iterable)
@@ -145,7 +151,7 @@ class SortedList(MutableSequence):
                 raise TypeError('inherit SortedKeyList for key argument')
 
     @property
-    def key(self):  # pylint: disable=useless-return
+    def key(self) -> None:  # pylint: disable=useless-return
         """Function used to extract comparison key from values.
 
         Sorted list compares values directly so the key function is none.
