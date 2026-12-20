@@ -1222,7 +1222,7 @@ class SortedList(MutableSequence):
         """
         raise NotImplementedError('use ``sl.add(value)`` instead')
 
-    def extend(self, values):
+    def extend(self, values: Iterable[_T]) -> None:
         """Raise not-implemented error.
 
         Implemented to override `MutableSequence.extend` which provides an
@@ -1233,7 +1233,7 @@ class SortedList(MutableSequence):
         """
         raise NotImplementedError('use ``sl.update(values)`` instead')
 
-    def insert(self, index, value):
+    def insert(self, index: int, value: _T) -> None:
         """Raise not-implemented error.
 
         :raises NotImplementedError: use ``sl.add(value)`` instead
@@ -1241,7 +1241,7 @@ class SortedList(MutableSequence):
         """
         raise NotImplementedError('use ``sl.add(value)`` instead')
 
-    def pop(self, index=-1):
+    def pop(self, index: int = -1):
         """Remove and return value at `index` in sorted list.
 
         Raise :exc:`IndexError` if the sorted list is empty or index is out of
