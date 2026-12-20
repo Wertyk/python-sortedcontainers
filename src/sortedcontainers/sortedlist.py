@@ -1085,7 +1085,7 @@ class SortedList(MutableSequence):
 
         return self._islice(min_pos, min_idx, max_pos, max_idx, reverse)
 
-    def __len__(self):
+    def __len__(self) -> int:
         """Return the size of the sorted list.
 
         ``sl.__len__()`` <==> ``len(sl)``
@@ -1095,7 +1095,7 @@ class SortedList(MutableSequence):
         """
         return self._len
 
-    def bisect_left(self, value):
+    def bisect_left(self, value: Any) -> int:
         """Return an index to insert `value` in the sorted list.
 
         If the `value` is already present, the insertion point will be before
@@ -1126,7 +1126,7 @@ class SortedList(MutableSequence):
         idx = bisect_left(self._lists[pos], value)
         return self._loc(pos, idx)
 
-    def bisect_right(self, value):
+    def bisect_right(self, value: Any) -> int:
         """Return an index to insert `value` in the sorted list.
 
         Similar to `bisect_left`, but if `value` is already present, the
