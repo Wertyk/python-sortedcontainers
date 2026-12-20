@@ -23,9 +23,12 @@ from collections.abc import ItemsView, KeysView, Mapping, Sequence, ValuesView
 from itertools import chain
 from typing import Any, Callable, Optional
 from typing import Iterator
+from typing import TypeVar
 
 from .sortedlist import SortedList, recursive_repr
 from .sortedset import SortedSet
+
+_SortedDictT = TypeVar('_SortedDictT', bound='SortedDict')
 
 
 class SortedDict(dict):
@@ -286,17 +289,17 @@ class SortedDict(dict):
         items = chain(self.items(), other.items())
         return self.__class__(self._key, items)
 
-    def __ror__(self, other):
+    def __ror__(self: _SortedDictT, other: object) -> Any:
         if not isinstance(other, Mapping):
             return NotImplemented
         items = chain(other.items(), self.items())
         return self.__class__(self._key, items)
 
-    def __ior__(self, other):
+    def __ior__(self: _SortedDictT, other: Any) -> _SortedDictT:
         self._update(other)
         return self
 
-    def copy(self):
+    def copy(self: _SortedDictT) -> _SortedDictT:
         """Return a shallow copy of the sorted dict.
 
         Runtime complexity: `O(n)`
