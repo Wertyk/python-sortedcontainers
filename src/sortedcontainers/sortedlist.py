@@ -1674,7 +1674,7 @@ class SortedKeyList(SortedList):
         "Function used to extract comparison key from values."
         return self._key
 
-    def clear(self):
+    def clear(self) -> None:
         """Remove all values from sorted-key list.
 
         Runtime complexity: `O(n)`
@@ -1688,7 +1688,7 @@ class SortedKeyList(SortedList):
 
     _clear = clear
 
-    def add(self, value):
+    def add(self, value: _T) -> None:
         """Add `value` to sorted-key list.
 
         Runtime complexity: `O(log(n))` -- approximate.
@@ -1731,7 +1731,7 @@ class SortedKeyList(SortedList):
 
         self._len += 1
 
-    def _expand(self, pos):
+    def _expand(self, pos: int) -> None:
         """Split sublists with length greater than double the load-factor.
 
         Updates the index when the sublist length is less than double the load
