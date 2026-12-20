@@ -2440,7 +2440,7 @@ class SortedKeyList(SortedList):
 
     __radd__ = __add__
 
-    def __mul__(self, num):
+    def __mul__(self, num: int) -> SortedKeyList:
         """Return new sorted-key list with `num` shallow copies of values.
 
         ``skl.__mul__(num)`` <==> ``skl * num``
@@ -2459,12 +2459,12 @@ class SortedKeyList(SortedList):
         values = reduce(iadd, self._lists, []) * num
         return self.__class__(values, key=self._key)
 
-    def __reduce__(self):
+    def __reduce__(self) -> tuple:
         values = reduce(iadd, self._lists, [])
         return (type(self), (values, self.key))
 
     @recursive_repr()
-    def __repr__(self):
+    def __repr__(self) -> str:
         """Return string representation of sorted-key list.
 
         ``skl.__repr__()`` <==> ``repr(skl)``
