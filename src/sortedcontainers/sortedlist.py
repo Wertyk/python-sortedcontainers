@@ -2475,7 +2475,7 @@ class SortedKeyList(SortedList):
         type_name = type(self).__name__
         return f'{type_name}({list(self)!r}, key={self._key!r})'
 
-    def _check(self):
+    def _check(self) -> None:
         """Check invariants of sorted-key list.
 
         Runtime complexity: `O(n)`
