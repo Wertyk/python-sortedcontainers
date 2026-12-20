@@ -16,9 +16,12 @@ Sorted dict implementations:
 
 """
 
+from __future__ import annotations
+
 import warnings
 from collections.abc import ItemsView, KeysView, Mapping, Sequence, ValuesView
 from itertools import chain
+from typing import Any, Callable, Optional
 
 from .sortedlist import SortedList, recursive_repr
 from .sortedset import SortedSet
@@ -94,7 +97,7 @@ class SortedDict(dict):
 
     """
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
         """Initialize sorted dict instance.
 
         Optional key-function argument defines a callable that, like the `key`
@@ -170,7 +173,7 @@ class SortedDict(dict):
         self._update(*args, **kwargs)
 
     @property
-    def key(self):
+    def key(self) -> Optional[Callable[[Any], Any]]:
         """Function used to extract comparison key from keys.
 
         Sorted dict compares keys directly when the key function is none.
@@ -179,7 +182,7 @@ class SortedDict(dict):
         return self._key
 
     @property
-    def iloc(self):
+    def iloc(self) -> SortedKeysView:
         """Cached reference of sorted keys view.
 
         Deprecated in version 2 of Sorted Containers. Use
