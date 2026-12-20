@@ -13,12 +13,19 @@ Sorted set implementations:
 
 """
 
+from __future__ import annotations
+
 from collections.abc import MutableSet, Sequence, Set
+from collections.abc import Iterable
 from itertools import chain
 from operator import eq, ge, gt, le, lt, ne
 from textwrap import dedent
+from typing import Any, Callable, Optional, TypeVar
 
 from .sortedlist import SortedList, recursive_repr
+
+_T = TypeVar('_T')
+_SortedSetT = TypeVar('_SortedSetT', bound='SortedSet')
 
 
 class SortedSet(MutableSet, Sequence):
@@ -94,7 +101,7 @@ class SortedSet(MutableSet, Sequence):
 
     """
 
-    def __init__(self, iterable=None, key=None):
+    def __init__(self, iterable: Optional[Iterable[_T]] = None, key: Optional[Callable[[_T], Any]] = None) -> None:
         """Initialize sorted set instance.
 
         Optional `iterable` argument provides an initial iterable of values to
@@ -157,7 +164,7 @@ class SortedSet(MutableSet, Sequence):
             self._update(iterable)
 
     @classmethod
-    def _fromset(cls, values, key=None):
+    def _fromset(cls: type[_SortedSetT], values: set[_T], key: Optional[Callable[[_T], Any]] = None) -> _SortedSetT:
         """Initialize sorted set from existing set.
 
         Used internally by set operations that return a new set.
@@ -169,7 +176,7 @@ class SortedSet(MutableSet, Sequence):
         return sorted_set
 
     @property
-    def key(self):
+    def key(self) -> Optional[Callable[[Any], Any]]:
         """Function used to extract comparison key from values.
 
         Sorted set compares values directly when the key function is none.
