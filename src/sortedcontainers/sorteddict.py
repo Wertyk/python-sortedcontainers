@@ -202,7 +202,7 @@ class SortedDict(dict):
             _iloc = self._iloc = SortedKeysView(self)
             return _iloc
 
-    def clear(self):
+    def clear(self) -> None:
         """Remove all items from sorted dict.
 
         Runtime complexity: `O(n)`
@@ -211,7 +211,7 @@ class SortedDict(dict):
         dict.clear(self)
         self._list_clear()
 
-    def __delitem__(self, key):
+    def __delitem__(self, key: Any) -> None:
         """Remove item from sorted dict identified by `key`.
 
         ``sd.__delitem__(key)`` <==> ``del sd[key]``
@@ -234,7 +234,7 @@ class SortedDict(dict):
         dict.__delitem__(self, key)
         self._list_remove(key)
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[Any]:
         """Return an iterator over the keys of the sorted dict.
 
         ``sd.__iter__()`` <==> ``iter(sd)``
